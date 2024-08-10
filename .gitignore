@@ -1,0 +1,14 @@
+AGENTS.md
+.DS_Store
+node_modules
+dist
+tmp
+.env.local
+.env
+coverage
+dist-archive
+.pytest_cache
+__pycache__
+*.log
+*.tmp
+!.gitkeep

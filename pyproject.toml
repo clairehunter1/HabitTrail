@@ -1,0 +1,11 @@
+[project]
+name = "habitrail"
+version = "0.1.0"
+description = "Plain text habit tracker CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "clairehunter1", email = "blassfqgc063@outlook.com"}]
+
+[project.scripts]
+habitrail = "habitrail.cli:main"
+
