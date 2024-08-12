@@ -11,10 +11,9 @@ Highlights
 
 Roadmap (sketch)
 - [ ] Core data model (entries, habits)
-- [ ] CLI: `add`, `list`, `streaks`
+- [x] CLI: `add`, `list`, `streaks` (list first)
 - [ ] Import/export
 - [ ] Simple JSON summary
 - [ ] Optional reminders (cron-friendly)
 
 License: MIT
-
