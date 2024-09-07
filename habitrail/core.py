@@ -60,3 +60,30 @@ class Habitrail:
                         continue
         return results
 
+    def streak(self, habit: str) -> int:
+        """Return current streak (consecutive days ending today) for habit."""
+        self.init()
+        days = sorted({p.stem for p in self.entries_dir.glob("*.jsonl")})
+        if not days:
+            return 0
+        # Build a set of days where the habit appears
+        present: set[str] = set()
+        for day in days:
+            for e in self.list(day=day):
+                if e.habit == habit:
+                    present.add(day)
+                    break
+        # Count backwards from today
+        from datetime import date, timedelta
+        today = date.today()
+        streak = 0
+        i = 0
+        # Allow streak even if there is no entry for future dates
+        while True:
+            d = (today - timedelta(days=i)).strftime("%Y-%m-%d")
+            if d in present:
+                streak += 1
+                i += 1
+            else:
+                break
+        return streak

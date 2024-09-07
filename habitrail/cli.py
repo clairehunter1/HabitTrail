@@ -16,6 +16,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_list = sub.add_parser("list", help="List entries")
     p_list.add_argument("--day", help="YYYY-MM-DD")
 
+    p_streak = sub.add_parser("streak", help="Current streak for a habit")
+    p_streak.add_argument("habit")
+
     return p
 
 
@@ -33,9 +36,11 @@ def main(argv: list[str] | None = None) -> int:
             note = f" ({e.note})" if e.note else ""
             print(f"{e.timestamp} - {e.habit}{note}")
         return 0
+    if args.cmd == "streak":
+        print(h.streak(args.habit))
+        return 0
     return 1
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
