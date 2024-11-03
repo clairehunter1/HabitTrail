@@ -9,6 +9,16 @@ Highlights
 - Append-only daily logs with timestamps
 - Minimal CLI: add, list, streaks (more later)
 
+Install (editable)
+
+    pip install -e .
+
+CLI
+
+    habitrail add water --note "500ml"
+    habitrail list --day 2024-08-12
+    habitrail streak water
+
 Roadmap (sketch)
 - [ ] Core data model (entries, habits)
 - [x] CLI: `add`, `list`, `streaks` (list first)
